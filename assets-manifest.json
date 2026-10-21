@@ -48,6 +48,33 @@
         }
       ]
     },
+    "finav-detail.jpg": {
+      "hash": "b50e7119",
+      "width": 5956,
+      "height": 3985,
+      "variants": [
+        {
+          "w": 640,
+          "key": "finav-detail-640.b50e7119.webp"
+        },
+        {
+          "w": 960,
+          "key": "finav-detail-960.b50e7119.webp"
+        },
+        {
+          "w": 1440,
+          "key": "finav-detail-1440.b50e7119.webp"
+        },
+        {
+          "w": 2160,
+          "key": "finav-detail-2160.b50e7119.webp"
+        },
+        {
+          "w": 3200,
+          "key": "finav-detail-3200.b50e7119.webp"
+        }
+      ]
+    },
     "finav-flatpack-side.jpg": {
       "hash": "bf2ced87",
       "width": 3252,
@@ -218,6 +245,33 @@
         {
           "w": 915,
           "key": "finav-pcb-closeup-915.1eda0b6d.webp"
+        }
+      ]
+    },
+    "finav-shell.jpg": {
+      "hash": "cbe67fdc",
+      "width": 4032,
+      "height": 3024,
+      "variants": [
+        {
+          "w": 640,
+          "key": "finav-shell-640.cbe67fdc.webp"
+        },
+        {
+          "w": 960,
+          "key": "finav-shell-960.cbe67fdc.webp"
+        },
+        {
+          "w": 1440,
+          "key": "finav-shell-1440.cbe67fdc.webp"
+        },
+        {
+          "w": 2160,
+          "key": "finav-shell-2160.cbe67fdc.webp"
+        },
+        {
+          "w": 3200,
+          "key": "finav-shell-3200.cbe67fdc.webp"
         }
       ]
     },

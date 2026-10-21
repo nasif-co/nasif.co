@@ -606,6 +606,10 @@ body {
     color: var(--background);
 }
 
+.object-fit-align-top {
+    object-position: top;
+}
+
 .aspect-1-1 {
     aspect-ratio: 1;
 }
@@ -616,6 +620,10 @@ body {
 
 .aspect-7-5 {
     aspect-ratio: 7/5;
+}
+
+.aspect-9-5 {
+    aspect-ratio: 9/5;
 }
 
 .aspect-5-7 {
@@ -1108,6 +1116,16 @@ button[data-click-copy] {
     gap: var(--gap);
 }
 
+.project-study p a {
+        text-decoration: underline;
+        text-decoration-thickness: 0.08em;
+        text-underline-offset: 0.2em;
+}
+
+.project-study figure {
+    display: flex;
+}
+
 .project-study video,
 .project-study img {
     width: 100%;
@@ -1262,11 +1280,16 @@ button[data-click-copy] {
         grid-column: span 2;
         margin-top: 0;
         margin-bottom: 0;
+        line-height: 1.3;
+    }
+
+    .project-study figure + p {
+        margin-top: 1rem;
     }
 
     .project-study p + figure,
     .project-study p + figure:not(.double-wide):not(.mobile-double-wide) + figure {
-        margin-top: 1.5em;
+        margin-top: 1rem;
     }
 
     .project-study .double-column {
