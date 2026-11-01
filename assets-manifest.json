@@ -329,6 +329,87 @@
         }
       ]
     },
+    "mending-encomienda-detail.jpg": {
+      "hash": "519d1fd2",
+      "width": 3000,
+      "height": 2000,
+      "variants": [
+        {
+          "w": 640,
+          "key": "mending-encomienda-detail-640.519d1fd2.webp"
+        },
+        {
+          "w": 960,
+          "key": "mending-encomienda-detail-960.519d1fd2.webp"
+        },
+        {
+          "w": 1440,
+          "key": "mending-encomienda-detail-1440.519d1fd2.webp"
+        },
+        {
+          "w": 2160,
+          "key": "mending-encomienda-detail-2160.519d1fd2.webp"
+        },
+        {
+          "w": 3000,
+          "key": "mending-encomienda-detail-3000.519d1fd2.webp"
+        }
+      ]
+    },
+    "mending-hero.jpg": {
+      "hash": "810c5689",
+      "width": 5184,
+      "height": 3456,
+      "variants": [
+        {
+          "w": 640,
+          "key": "mending-hero-640.810c5689.webp"
+        },
+        {
+          "w": 960,
+          "key": "mending-hero-960.810c5689.webp"
+        },
+        {
+          "w": 1440,
+          "key": "mending-hero-1440.810c5689.webp"
+        },
+        {
+          "w": 2160,
+          "key": "mending-hero-2160.810c5689.webp"
+        },
+        {
+          "w": 3200,
+          "key": "mending-hero-3200.810c5689.webp"
+        }
+      ]
+    },
+    "mending-speaker.jpg": {
+      "hash": "33d21e6e",
+      "width": 3000,
+      "height": 2000,
+      "variants": [
+        {
+          "w": 640,
+          "key": "mending-speaker-640.33d21e6e.webp"
+        },
+        {
+          "w": 960,
+          "key": "mending-speaker-960.33d21e6e.webp"
+        },
+        {
+          "w": 1440,
+          "key": "mending-speaker-1440.33d21e6e.webp"
+        },
+        {
+          "w": 2160,
+          "key": "mending-speaker-2160.33d21e6e.webp"
+        },
+        {
+          "w": 3000,
+          "key": "mending-speaker-3000.33d21e6e.webp"
+        }
+      ]
+    },
     "pavillion-brand.webp": {
       "hash": "69e3c96f",
       "width": 4116,
@@ -545,6 +626,22 @@
         "frame": 0
       }
     },
+    "mending-supercut.mp4": {
+      "hash": "8a7fedd2",
+      "width": 1920,
+      "height": 1080,
+      "variants": [
+        {
+          "w": 1920,
+          "media": null,
+          "key": "mending-supercut-1920.8a7fedd2.mp4"
+        }
+      ],
+      "poster": {
+        "key": "mending-supercut-poster.24fcea43.webp",
+        "frame": 269
+      }
+    },
     "pavillion-expose.mov": {
       "hash": "ae90557a",
       "width": 1600,
@@ -574,6 +671,27 @@
       ],
       "poster": {
         "key": "pavillion-mobile-poster.3fa20dfc.webp",
+        "frame": 0
+      }
+    },
+    "vane-detail.mp4": {
+      "hash": "b6993407",
+      "width": 3840,
+      "height": 2160,
+      "variants": [
+        {
+          "w": 1920,
+          "media": null,
+          "key": "vane-detail-1920.b6993407.mp4"
+        },
+        {
+          "w": 3200,
+          "media": "(min-resolution: 2dppx) and (min-width: 800px), (min-width: 1800px)",
+          "key": "vane-detail-3200.b6993407.mp4"
+        }
+      ],
+      "poster": {
+        "key": "vane-detail-poster.1db727ee.webp",
         "frame": 0
       }
     },

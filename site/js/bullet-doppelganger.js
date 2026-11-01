@@ -36,6 +36,7 @@ class BulletDoppelganger {
         this.clone = null;
         this.from = null;
         this.breathing = null;
+        this.color = '#ffffff00';
     }
 
     /* Called during leave, after the banners have finished collapsing so the
@@ -55,6 +56,10 @@ class BulletDoppelganger {
         this.from = rect;
         this.clone = bullet.cloneNode(true);
         this.clone.setAttribute('aria-hidden', 'true');
+        
+
+        const bulletstyles = window.getComputedStyle(bullet);
+        this.color = bulletstyles.getPropertyValue('--project-color').trim();
 
         /* Fixed, and appended outside the barba wrapper, so that swapping the
            container underneath does not disturb it. */
@@ -67,6 +72,7 @@ class BulletDoppelganger {
             'margin:0',
             `z-index:${DOPPELGANGER_Z_INDEX}`,
             'pointer-events:none',
+            `--project-color:${this.color}`,
         ].join(';');
 
         document.body.appendChild(this.clone);

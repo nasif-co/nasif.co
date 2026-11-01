@@ -213,10 +213,7 @@ body {
 }
 
 .intro u {
-    text-decoration: underline;
-    /* text-decoration-skip-ink: none; */
-    text-decoration-thickness: 0.073em;
-    text-underline-offset: 0.088em;
+    text-decoration: none;
 }
 
 .section-title {
@@ -549,6 +546,10 @@ body {
     height: var(--bullet-size);
     margin-left: var(--bullet-left-margin);
     overflow: visible;
+}
+
+.bullet circle {
+    fill: var(--project-color);
 }
 
 .meta {
@@ -1047,9 +1048,19 @@ button[data-click-copy] {
 
 .project-info {
     display: grid;
-    grid-template-columns: minmax(32ch, 1fr) min-content 1fr;
+    grid-template-columns: minmax(32ch, 1.6fr) 1fr min-content;
     gap: var(--gap);
     margin-top: var(--hero-title-gap);
+}
+
+.project-description a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.2em;
+}
+
+.project-range {
+    white-space: nowrap;
 }
 
 .project-info,
@@ -1066,8 +1077,12 @@ button[data-click-copy] {
     margin-bottom: 0.5em;
 }
 
+p + .project-subtitle {
+    margin-top: var(--gap);
+}
+
 .project-description {
-    max-width: 45ch;
+    max-width: 55ch;
 }
 
 .project-description:not(:last-child):not(:only-child) {
@@ -1207,17 +1222,8 @@ button[data-click-copy] {
     }
  }
 
-  @media (max-width: 830px) {
-    .project-hero {
-        --fsz: 60;
-    }
 
-    .project-study {
-        margin-top: calc(2.3*var(--hero-title-gap));
-    }
-  }
-
-  @media (max-width: 768px) { 
+ @media (max-width: 945px) { 
     .project-summary {
         grid-column: span 2;
     }
@@ -1230,8 +1236,27 @@ button[data-click-copy] {
         grid-template-columns: 1fr 1fr min-content;
     }
 
+    .project-description {
+        max-width: 55ch;
+    }
+
+    .project-years {
+        grid-row: 1;
+        grid-column: 3;
+    }
+
     .hint {
         display: none;
+    }
+  }
+
+  @media (max-width: 830px) {
+    .project-hero {
+        --fsz: 60;
+    }
+
+    .project-study {
+        margin-top: calc(2.3*var(--hero-title-gap));
     }
   }
 
@@ -1308,12 +1333,17 @@ button[data-click-copy] {
     }
 
     .project-info {
-        grid-template-columns: min-content 1fr;
+        grid-template-columns: 1fr min-content;
         column-gap: calc(2*var(--gap));
     }
 
     .project-links {
         grid-column: span 1;
+    }
+
+    .project-years {
+        grid-row: 2;
+        grid-column: 2;
     }
 
     .project-study {
