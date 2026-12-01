@@ -301,8 +301,6 @@ body {
     max-width: 100%;
     border-radius: var(--corner);
     overflow: hidden;
-    transition: outline 0.3s;
-    outline: 0px solid var(--hover-outline);
     height: fit-content;
     vertical-align: middle;
 }
@@ -310,12 +308,6 @@ body {
 .media a img,
 .media a video {
     vertical-align: middle;
-}
-
-@media (pointer: fine) {
-    .media a:hover {
-        outline: calc(0.5*var(--gap)) solid var(--hover-outline);
-    }
 }
 
 .media img,
