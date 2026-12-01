@@ -275,33 +275,6 @@
         }
       ]
     },
-    "finav-side.jpg": {
-      "hash": "ee888a60",
-      "width": 6000,
-      "height": 4000,
-      "variants": [
-        {
-          "w": 640,
-          "key": "finav-side-640.ee888a60.webp"
-        },
-        {
-          "w": 960,
-          "key": "finav-side-960.ee888a60.webp"
-        },
-        {
-          "w": 1440,
-          "key": "finav-side-1440.ee888a60.webp"
-        },
-        {
-          "w": 2160,
-          "key": "finav-side-2160.ee888a60.webp"
-        },
-        {
-          "w": 3200,
-          "key": "finav-side-3200.ee888a60.webp"
-        }
-      ]
-    },
     "finav-sketch01.jpg": {
       "hash": "66685bfd",
       "width": 3024,

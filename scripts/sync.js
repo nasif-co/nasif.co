@@ -113,17 +113,29 @@ async function scanSources() {
 }
 
 /**
- * Which frame each video wants for its poster, from data-post-frame in the
- * HTML. That attribute belongs next to the content it describes, but the
- * poster has to be made here, where ffmpeg is — so this is the one place sync
- * looks outside site/assets/. Videos with no attribute use the default frame.
+ * One pass over the site's HTML, for the two things sync needs from it.
+ *
+ * frames: which frame each video wants for its poster, from data-post-frame.
+ *   That attribute belongs next to the content it describes, but the poster
+ *   has to be made here, where ffmpeg is. Videos with no attribute use the
+ *   default frame.
+ *
+ * referenced: every filename the HTML points at, so sources nothing uses can
+ *   be named. A loose match rather than per-tag, deliberately: anything
+ *   mentioning /assets/ counts as used, even somewhere the build would refuse
+ *   to expand, because that is a different problem and the build reports it.
  */
-async function scanPosterFrames() {
+async function scanHtml() {
   const frames = new Map();
+  const referenced = new Set();
   const files = (await glob("**/*.html", { cwd: SITE_DIR, nodir: true })).sort();
 
   for (const file of files) {
     const html = await readFile(path.join(SITE_DIR, file), "utf8");
+
+    for (const [, filename] of html.matchAll(/\/assets\/([^"'\s>)]+)/g)) {
+      referenced.add(filename);
+    }
 
     for (const [, attrText, inner] of html.matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/gi)) {
       const frame = attrText.match(/\bdata-post-frame\s*=\s*"([^"]*)"/i)?.[1];
@@ -155,7 +167,7 @@ async function scanPosterFrames() {
     }
   }
 
-  return frames;
+  return { frames, referenced };
 }
 
 /** Post-EXIF-rotation dimensions, i.e. how the image actually displays. */
@@ -293,7 +305,7 @@ async function main() {
   await mkdir(BUILD_DIR, { recursive: true });
 
   const sources = await scanSources();
-  const posterFrames = await scanPosterFrames();
+  const { frames: posterFrames, referenced } = await scanHtml();
 
   // Separate recipes, so tuning video does not re-encode every image.
   const imageRecipe = serializeImageRecipe();
@@ -387,6 +399,19 @@ async function main() {
     console.log(log.join("\n") + "\n");
   } else {
     console.log(`sync — up to date (${sources.length} sources, ${expected.size} derivatives)`);
+  }
+
+  /* Said every time, including when nothing changed, since that is exactly
+     when it is easy to forget. A note and not a failure: adding a file before
+     the markup that uses it is a normal way to work. */
+  const unused = sources.filter((source) => !referenced.has(source.filename));
+  if (unused.length) {
+    console.log(
+      `\n  ${unused.length} source(s) in ${SOURCE_LABEL}/ that no page references:\n` +
+        unused.map((source) => `    ${source.filename}`).join("\n") +
+        `\n  They are still encoded, uploaded and stored. Delete them from ` +
+        `${SOURCE_LABEL}/ and the next sync prunes their derivatives from the bucket.\n`
+    );
   }
 }
 
