@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_right_alt" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_right_alt,attribution,info" />
     <link rel="stylesheet" href="/css/style.css">
     <link rel="shortcut icon" href="/static/favicon.png" type="image/x-icon">
     <title>Fiber Navigator — nasif.co</title>
@@ -84,12 +84,14 @@
                     <p>The stored data points a lens at the servers we connect to, the regions that have jurisdiction over them, and the entities that own them.</p>
                     <figure>
                         <img class="aspect-7-5" src="https://static.righto.com/images/globus-overview/globus.jpg" loading="lazy">
+                        <figcaption class="credit">Ken Shirriff</figcaption>
                     </figure>
                     <figure>
                         <img class="aspect-7-5" src="https://kosmo-museum.ru/uploads/slider_image/image/852/dialog_slider_IMG_2054.JPG">
+                        <figcaption class="credit">Museum of Cosmonautics</figcaption>
                     </figure>
-                    <p>Inspired by the 1960's INK Globus Navigator, a technology developed for Soviet crewed spaceflight. <span style="opacity: 0.3;">Photo by Ken Shirriff (left)</span></p>
-                    <p>This orientation device was used by astronauts to keep track of their location over the earth, as they navigated around it. <span style="opacity: 0.3;">Photo by the Museum of Cosmonautics (right)</span></p>
+                    <p>This project was inspired by the 1960's INK Globus Navigator, a technology developed for Soviet crewed spaceflight.</p>
+                    <p>This orientation device was used by astronauts to keep track of their location over the earth, as they navigated around it.</p>
                     <figure class="double-wide">
                         <img class="aspect-7-5" src="/assets/finav-hero.jpg" loading="lazy">
                     </figure>
@@ -98,6 +100,8 @@
                     <figure class="double-wide">
                         <img loading="lazy" src="/assets/finav-flatpack.jpg">
                     </figure>
+                    <p>The final build consisted of a dual-axis stepper motor driven system, enclosed in a custom PETG 3D printed core with mechanical components and laser-cut metal parts.</p>
+                    <p>Printed circuit boards were designed to house an MCU, motor drivers, IMU and magnetic encoder for closed-loop control. A slip ring fed wiring through the horizontal spindle.</p>
                     <figure>
                         <img class="aspect-1-1" src="/assets/finav-innards.jpg" loading="lazy">
                     </figure>
@@ -108,7 +112,7 @@
                         <img src="/assets/finav-sketch01.jpg" loading="lazy" alt="">
                     </figure>
                     <figure class="mobile-double-wide">
-                        <video src="/assets/finav-build.mp4" class="aspect-6-5" autoplay muted loop playsinline></video>
+                        <video src="/assets/finav-build.mp4" class="aspect-6-5" disablepictureinpicture autoplay muted loop playsinline></video>
                     </figure>
                 </section>
             </main>

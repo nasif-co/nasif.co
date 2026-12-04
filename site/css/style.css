@@ -623,6 +623,10 @@ body {
     aspect-ratio: 5/7;
 }
 
+.aspect-16-9 {
+    aspect-ratio: 16/9;
+}
+
 @media (max-width: 1099px) {
     :root {
         --bullet-size: 1.6rem;
@@ -1119,7 +1123,7 @@ p + .project-subtitle {
 .project-study {
     margin-top: calc(3*var(--hero-title-gap));
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--gap);
 }
 
@@ -1130,7 +1134,45 @@ p + .project-subtitle {
 }
 
 .project-study figure {
+    position: relative;
     display: flex;
+    flex-direction: column;
+}
+
+.project-study figure figcaption {
+    --fsz: 15;
+    color: #cdcdcd;
+    background: rgba(0, 0, 0, 0.36);
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    padding: 0.3em 0.5em;
+    border-radius: var(--corner);
+    box-sizing: border-box;
+    width: max-content;
+    transform: translateX(-50%);
+}
+
+.project-study figure figcaption.credit {
+    transform: unset;
+    left: unset;
+    right: 10px;
+}
+
+.project-study figure figcaption::before {
+    content: 'info';
+    font-family: 'Material Symbols Rounded';
+    text-transform: none;
+    margin-right: 0.2em;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.4em;
+    scale: 1.4;
+    font-style: normal;
+}
+
+.project-study figure figcaption.credit::before {
+    content: 'attribution';
 }
 
 .project-study video,
@@ -1249,6 +1291,27 @@ p + .project-subtitle {
 
     .project-study {
         margin-top: calc(2.3*var(--hero-title-gap));
+    }
+
+    .project-study figure figcaption {
+        transform: unset;
+        position: static;
+        background: unset;
+        color: var(--footer-legal);
+        font-style: italic;
+        padding: 0;
+        margin-top: 0.2em;
+        width: unset;
+        --fsz: 12;
+    }
+
+    .project-study figure figcaption:not(.credit)::before {
+        content: unset;
+    }
+
+    .project-study figure:has(figcaption) + p,
+    .project-study figure:has(figcaption) + figure + p {
+        margin-top: 0.3em;
     }
   }
 

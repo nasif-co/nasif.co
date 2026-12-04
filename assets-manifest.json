@@ -410,6 +410,87 @@
         }
       ]
     },
+    "vane-breadboard.jpg": {
+      "hash": "d68d5b8e",
+      "width": 3370,
+      "height": 2407,
+      "variants": [
+        {
+          "w": 640,
+          "key": "vane-breadboard-640.d68d5b8e.webp"
+        },
+        {
+          "w": 960,
+          "key": "vane-breadboard-960.d68d5b8e.webp"
+        },
+        {
+          "w": 1440,
+          "key": "vane-breadboard-1440.d68d5b8e.webp"
+        },
+        {
+          "w": 2160,
+          "key": "vane-breadboard-2160.d68d5b8e.webp"
+        },
+        {
+          "w": 3200,
+          "key": "vane-breadboard-3200.d68d5b8e.webp"
+        }
+      ]
+    },
+    "vane-concepts.jpg": {
+      "hash": "c5640e47",
+      "width": 5421,
+      "height": 4066,
+      "variants": [
+        {
+          "w": 640,
+          "key": "vane-concepts-640.c5640e47.webp"
+        },
+        {
+          "w": 960,
+          "key": "vane-concepts-960.c5640e47.webp"
+        },
+        {
+          "w": 1440,
+          "key": "vane-concepts-1440.c5640e47.webp"
+        },
+        {
+          "w": 2160,
+          "key": "vane-concepts-2160.c5640e47.webp"
+        },
+        {
+          "w": 3200,
+          "key": "vane-concepts-3200.c5640e47.webp"
+        }
+      ]
+    },
+    "vane-counterweights.jpg": {
+      "hash": "b273e636",
+      "width": 4032,
+      "height": 3024,
+      "variants": [
+        {
+          "w": 640,
+          "key": "vane-counterweights-640.b273e636.webp"
+        },
+        {
+          "w": 960,
+          "key": "vane-counterweights-960.b273e636.webp"
+        },
+        {
+          "w": 1440,
+          "key": "vane-counterweights-1440.b273e636.webp"
+        },
+        {
+          "w": 2160,
+          "key": "vane-counterweights-2160.b273e636.webp"
+        },
+        {
+          "w": 3200,
+          "key": "vane-counterweights-3200.b273e636.webp"
+        }
+      ]
+    },
     "vane-hero.jpg": {
       "hash": "3c813040",
       "width": 3453,
@@ -464,6 +545,33 @@
         }
       ]
     },
+    "vane-interior.jpg": {
+      "hash": "f58ae17a",
+      "width": 6071,
+      "height": 1261,
+      "variants": [
+        {
+          "w": 640,
+          "key": "vane-interior-640.f58ae17a.webp"
+        },
+        {
+          "w": 960,
+          "key": "vane-interior-960.f58ae17a.webp"
+        },
+        {
+          "w": 1440,
+          "key": "vane-interior-1440.f58ae17a.webp"
+        },
+        {
+          "w": 2160,
+          "key": "vane-interior-2160.f58ae17a.webp"
+        },
+        {
+          "w": 3200,
+          "key": "vane-interior-3200.f58ae17a.webp"
+        }
+      ]
+    },
     "vane-sketch.jpg": {
       "hash": "488171cb",
       "width": 4734,
@@ -488,6 +596,48 @@
         {
           "w": 3200,
           "key": "vane-sketch-3200.488171cb.webp"
+        }
+      ]
+    },
+    "vane-swatches.jpg": {
+      "hash": "8f54c3d2",
+      "width": 5289,
+      "height": 3777,
+      "variants": [
+        {
+          "w": 640,
+          "key": "vane-swatches-640.8f54c3d2.webp"
+        },
+        {
+          "w": 960,
+          "key": "vane-swatches-960.8f54c3d2.webp"
+        },
+        {
+          "w": 1440,
+          "key": "vane-swatches-1440.8f54c3d2.webp"
+        },
+        {
+          "w": 2160,
+          "key": "vane-swatches-2160.8f54c3d2.webp"
+        },
+        {
+          "w": 3200,
+          "key": "vane-swatches-3200.8f54c3d2.webp"
+        }
+      ]
+    },
+    "vane-wind-patterns.jpg": {
+      "hash": "093d28e0",
+      "width": 1028,
+      "height": 899,
+      "variants": [
+        {
+          "w": 640,
+          "key": "vane-wind-patterns-640.093d28e0.webp"
+        },
+        {
+          "w": 1028,
+          "key": "vane-wind-patterns-1028.093d28e0.webp"
         }
       ]
     }
@@ -647,6 +797,27 @@
         "frame": 0
       }
     },
+    "vane-build.mp4": {
+      "hash": "c85f6b94",
+      "width": 3840,
+      "height": 2160,
+      "variants": [
+        {
+          "w": 1920,
+          "media": null,
+          "key": "vane-build-1920.c85f6b94.mp4"
+        },
+        {
+          "w": 3200,
+          "media": "(min-resolution: 2dppx) and (min-width: 800px), (min-width: 1800px)",
+          "key": "vane-build-3200.c85f6b94.mp4"
+        }
+      ],
+      "poster": {
+        "key": "vane-build-poster.67853eb8.webp",
+        "frame": 0
+      }
+    },
     "vane-detail.mp4": {
       "hash": "b6993407",
       "width": 3840,
@@ -665,6 +836,27 @@
       ],
       "poster": {
         "key": "vane-detail-poster.1db727ee.webp",
+        "frame": 0
+      }
+    },
+    "vane-exploded.mp4": {
+      "hash": "0bd4a74a",
+      "width": 3338,
+      "height": 1284,
+      "variants": [
+        {
+          "w": 1920,
+          "media": null,
+          "key": "vane-exploded-1920.0bd4a74a.mp4"
+        },
+        {
+          "w": 3200,
+          "media": "(min-resolution: 2dppx) and (min-width: 800px), (min-width: 1800px)",
+          "key": "vane-exploded-3200.0bd4a74a.mp4"
+        }
+      ],
+      "poster": {
+        "key": "vane-exploded-poster.6d54d980.webp",
         "frame": 0
       }
     },
@@ -687,6 +879,22 @@
       "poster": {
         "key": "vane-homing-poster.534f4c43.webp",
         "frame": 269
+      }
+    },
+    "vane-single.mp4": {
+      "hash": "c5971c59",
+      "width": 1920,
+      "height": 1080,
+      "variants": [
+        {
+          "w": 1920,
+          "media": null,
+          "key": "vane-single-1920.c5971c59.mp4"
+        }
+      ],
+      "poster": {
+        "key": "vane-single-poster.0f8f3c33.webp",
+        "frame": 0
       }
     }
   }
