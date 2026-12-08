@@ -835,8 +835,8 @@
         }
       ],
       "poster": {
-        "key": "vane-detail-poster.1db727ee.webp",
-        "frame": 0
+        "key": "vane-detail-poster.c14d794c.webp",
+        "frame": 269
       }
     },
     "vane-exploded.mp4": {
@@ -877,8 +877,8 @@
         }
       ],
       "poster": {
-        "key": "vane-homing-poster.534f4c43.webp",
-        "frame": 269
+        "key": "vane-homing-poster.9d50ac78.webp",
+        "frame": 0
       }
     },
     "vane-single.mp4": {
