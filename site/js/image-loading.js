@@ -77,18 +77,11 @@ function shouldForceImageLoad() {
 }
 
 /* The placeholder fills its wrapper, so the wrapper's box has to be this
-   element's box and nothing else. A parent holding other things as well is not
-   a wrapper, and marking it would be wrong twice over: the placeholder would
-   cover its siblings, and .media-loading's position:relative would make it the
-   containing block for any absolutely positioned descendant.
-
-   That second one is not hypothetical. The hero video's parent is the whole
-   <section class="project-hero">, which also contains .hero-meta and therefore
-   .bullet-track — so marking it moved the project bullet sideways by the width
-   of .main-content's padding until the poster finished loading. */
+   element's box and nothing else. mediaWrapper is what decides that, and
+   carries the reasons; a media element without one simply goes unmarked. */
 function markWrapper(element, loading) {
-    const wrapper = element.parentElement;
-    if (!wrapper || wrapper.children.length !== 1) return;
+    const wrapper = mediaWrapper(element);
+    if (!wrapper) return;
 
     wrapper.classList.toggle(IMAGE_LOADING_CLASS, loading);
 }
@@ -173,7 +166,19 @@ class ImageLoading {
 
         if (!shouldForceImageLoad()) return;
 
-        for (let worker = 0; worker < IMAGE_QUEUE_CONCURRENCY; worker += 1) this.pump();
+        /* The one thing here still waiting on the load event, now that the
+           page itself does not. Flipping an image to eager adds it to what
+           that event is waiting for, so starting sooner would hold it open and
+           push back the first paint transitions.js is racing.
+
+           Barba's pages start pumping immediately: by then it has long since
+           fired. Guarded, because the page can be torn down while this is
+           still pending. */
+        runOnceOnLoad(() => {
+            if (this.stopped) return;
+
+            for (let worker = 0; worker < IMAGE_QUEUE_CONCURRENCY; worker += 1) this.pump();
+        });
     }
 
     /* Only the queue is abandoned. Anything mid-fade is left to finish or to be

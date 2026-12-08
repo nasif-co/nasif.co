@@ -120,6 +120,10 @@ async function scanSources() {
  *   has to be made here, where ffmpeg is. Videos with no attribute use the
  *   default frame.
  *
+ * large: which videos are marked data-large, so the top rung is encoded for
+ *   those and only those. Also a markup attribute read here for ffmpeg's sake,
+ *   for the same reason as the frame above.
+ *
  * referenced: every filename the HTML points at, so sources nothing uses can
  *   be named. A loose match rather than per-tag, deliberately: anything
  *   mentioning /assets/ counts as used, even somewhere the build would refuse
@@ -127,6 +131,7 @@ async function scanSources() {
  */
 async function scanHtml() {
   const frames = new Map();
+  const large = new Set();
   const referenced = new Set();
   const files = (await glob("**/*.html", { cwd: SITE_DIR, nodir: true })).sort();
 
@@ -138,9 +143,6 @@ async function scanHtml() {
     }
 
     for (const [, attrText, inner] of html.matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/gi)) {
-      const frame = attrText.match(/\bdata-post-frame\s*=\s*"([^"]*)"/i)?.[1];
-      if (frame === undefined) continue;
-
       // The src sits on the <video> in one form and on a <source> in the other.
       const src =
         attrText.match(/\bsrc\s*=\s*"([^"]*)"/i)?.[1] ??
@@ -149,6 +151,14 @@ async function scanHtml() {
       if (!src?.startsWith(ASSET_PREFIX)) continue;
 
       const filename = src.slice(ASSET_PREFIX.length);
+
+      /* One appearance asking for the top rung is enough: the same file shown
+         as a hero on one page and in a grid on another needs both rungs. */
+      if (/\bdata-large\b/i.test(attrText)) large.add(filename);
+
+      const frame = attrText.match(/\bdata-post-frame\s*=\s*"([^"]*)"/i)?.[1];
+      if (frame === undefined) continue;
+
       const value = Number(frame);
 
       if (!Number.isInteger(value) || value < 0) {
@@ -167,7 +177,7 @@ async function scanHtml() {
     }
   }
 
-  return { frames, referenced };
+  return { frames, large, referenced };
 }
 
 /** Post-EXIF-rotation dimensions, i.e. how the image actually displays. */
@@ -221,11 +231,11 @@ function probeVideo(absPath) {
   };
 }
 
-async function encodeVideo(source, hash, poster) {
+async function encodeVideo(source, hash, poster, wantsLarge) {
   const { width, height, hasAudio } = probeVideo(source.absPath);
   const variants = [];
 
-  for (const rung of computeVideoLadder(width)) {
+  for (const rung of computeVideoLadder(width, wantsLarge)) {
     const key = `${source.stem}-${rung.width}.${hash}.${VIDEO_RECIPE.container}`;
     const outPath = path.join(BUILD_DIR, key);
 
@@ -294,6 +304,24 @@ async function encodePoster(source, poster, sourceWidth) {
   return { key, frame: poster.frame };
 }
 
+/* Whether a video entry already holds exactly the rungs now wanted.
+
+   Every other reuse check follows the asset hash, which covers the source bytes
+   and the recipe. data-large is in neither — it lives in the markup — so adding
+   or removing it leaves the hash untouched and only this notices.
+
+   Saying no sends the video back through encodeVideo, which re-encodes nothing
+   already on disk: it rebuilds the variant list, and a rung no longer wanted
+   drops out of the manifest and is pruned on the way past. */
+function videoRungsUnchanged(prior, wantsLarge) {
+  if (!prior?.variants) return false;
+
+  const wanted = computeVideoLadder(prior.width, wantsLarge).map((rung) => rung.width);
+  const held = prior.variants.map((variant) => variant.w);
+
+  return held.length === wanted.length && held.every((w, i) => w === wanted[i]);
+}
+
 /** Every derivative key a manifest entry refers to. */
 function keysOf(entry) {
   const keys = entry.variants ? entry.variants.map((v) => v.key) : [entry.key];
@@ -305,7 +333,7 @@ async function main() {
   await mkdir(BUILD_DIR, { recursive: true });
 
   const sources = await scanSources();
-  const { frames: posterFrames, referenced } = await scanHtml();
+  const { frames: posterFrames, large: wantLarge, referenced } = await scanHtml();
 
   // Separate recipes, so tuning video does not re-encode every image.
   const imageRecipe = serializeImageRecipe();
@@ -322,6 +350,7 @@ async function main() {
 
     const hash = computeAssetHash(bytes, isImage ? imageRecipe : videoRecipe);
     const prior = previous[bucket]?.[source.filename];
+    const wantsLarge = wantLarge.has(source.filename);
 
     const poster = isImage
       ? null
@@ -330,12 +359,15 @@ async function main() {
           return { frame, hash: computeAssetHash(bytes, serializePosterRecipe(frame)) };
         })();
 
-    // Unchanged source, recipe and poster frame, and every derivative on disk.
+    /* Unchanged source, recipe, poster frame and rungs now wanted, and every
+       derivative on disk. */
     const posterUnchanged = isImage || prior?.poster?.frame === poster.frame;
+    const rungsUnchanged = isImage || videoRungsUnchanged(prior, wantsLarge);
 
     if (
       prior?.hash === hash &&
       posterUnchanged &&
+      rungsUnchanged &&
       keysOf(prior).every((k) => existsSync(path.join(BUILD_DIR, k)))
     ) {
       manifest[bucket][source.filename] = prior;
@@ -344,7 +376,7 @@ async function main() {
 
     manifest[bucket][source.filename] = isImage
       ? await encodeImage(source, hash)
-      : await encodeVideo(source, hash, poster);
+      : await encodeVideo(source, hash, poster, wantsLarge);
   }
 
   // The set .assets-build/ and the bucket should both contain, exactly.

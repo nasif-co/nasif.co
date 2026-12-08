@@ -1531,3 +1531,12 @@ p + .project-subtitle {
     align-items: center;
     justify-content: center;
 }
+
+/* Ignore icons while icon font loads */
+.material-symbols-rounded-font-loading .project-study figure figcaption::before,
+.material-symbols-rounded-font-loading .project-links li::before,
+.material-symbols-rounded-font-loading .hint::after,
+.material-symbols-rounded-font-loading .return::before,
+.material-symbols-rounded-font-loading .banner-link::after {
+    display: none;
+}

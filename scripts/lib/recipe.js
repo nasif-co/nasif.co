@@ -97,9 +97,21 @@ export function computeImageLadder(sourceWidth) {
  * A source smaller than the lowest rung is kept at its own size, so the ladder
  * is a ceiling and never a target: uploading a 1080p master is how you say
  * "this one does not need the big file".
+ *
+ * wantsLarge is the video's data-large, read out of the HTML. Without it only
+ * the unconditional rungs are encoded, because build.js offers the rest to a
+ * data-large video alone — so encoding them for any other video produces a
+ * file the markup can never name and no browser can ever ask for.
+ *
+ * Which means the ladder now depends on the markup and not only on the source
+ * bytes. The asset hash cannot see that, so sync compares the rungs it holds
+ * against the rungs wanted; see "the rungs now wanted" in sync.js.
  */
-export function computeVideoLadder(sourceWidth) {
-  const rungs = VIDEO_LADDER.filter((r) => r.width <= sourceWidth);
+export function computeVideoLadder(sourceWidth, wantsLarge = false) {
+  // A media query is what makes a rung an alternative rather than the default.
+  const offered = wantsLarge ? VIDEO_LADDER : VIDEO_LADDER.filter((r) => r.media === null);
+
+  const rungs = offered.filter((r) => r.width <= sourceWidth);
   if (rungs.length > 0) return rungs;
 
   return [{ width: sourceWidth, media: VIDEO_LADDER[0].media }];

@@ -668,11 +668,6 @@
           "w": 1920,
           "media": null,
           "key": "finav-build-1920.d6871bd6.mp4"
-        },
-        {
-          "w": 3200,
-          "media": "(min-resolution: 2dppx) and (min-width: 800px), (min-width: 1800px)",
-          "key": "finav-build-3200.d6871bd6.mp4"
         }
       ],
       "poster": {
@@ -806,11 +801,6 @@
           "w": 1920,
           "media": null,
           "key": "vane-build-1920.c85f6b94.mp4"
-        },
-        {
-          "w": 3200,
-          "media": "(min-resolution: 2dppx) and (min-width: 800px), (min-width: 1800px)",
-          "key": "vane-build-3200.c85f6b94.mp4"
         }
       ],
       "poster": {
@@ -848,11 +838,6 @@
           "w": 1920,
           "media": null,
           "key": "vane-exploded-1920.0bd4a74a.mp4"
-        },
-        {
-          "w": 3200,
-          "media": "(min-resolution: 2dppx) and (min-width: 800px), (min-width: 1800px)",
-          "key": "vane-exploded-3200.0bd4a74a.mp4"
         }
       ],
       "poster": {

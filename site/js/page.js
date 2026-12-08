@@ -179,6 +179,7 @@ class Page {
         this.tooltips = new Tooltips();
         this.copyButtons = new CopyButtons();
         this.scrollHint = new ScrollHint();
+        this.videoBuffering = new VideoBuffering();
         this.videoVisibility = new VideoVisibility();
         this.imageLoading = new ImageLoading();
 
@@ -192,7 +193,12 @@ class Page {
             this.tooltips,
             this.copyButtons,
             this.scrollHint,
+
+            /* Before videoVisibility, so its listeners are in place before the
+               first play is asked for. */
+            this.videoBuffering,
             this.videoVisibility,
+
             this.imageLoading,
         ];
     }
@@ -227,6 +233,7 @@ class Page {
 // How long to let a run of reflows settle before remeasuring.
 const PAGE_REFLOW_DEBOUNCE_MS = 150;
 
+
 const viewportHeight = new ViewportHeight();
 let debugPanel = null;
 let currentPage = null;
@@ -235,6 +242,10 @@ let pageTransition = null;
 function setupSession() {
     debugPanel = new DebugPanel(viewportHeight, () => currentPage);
     debugPanel.start();
+
+    /* Before anything is visible: the container stays hidden until the fonts
+       are ready or the first-paint limit runs out, and both come after this. */
+    watchFontLoad();
 
     /* One resize hook for the whole session. runEachResize cannot be undone,
        so registering it per page would stack listeners. */
@@ -329,7 +340,23 @@ function startBarba() {
 // Before paint, so nothing sized against --svh shifts once it lands.
 runASAP(() => viewportHeight.start());
 
-runOnceOnLoad(() => {
+/* As soon as the DOM is there, and deliberately not the load event.
+
+   A media element delays that event until it has data, and the videos here are
+   large enough that a slow connection holds it open for minutes. Everything on
+   the page is started from this one call, so the page sat there visible and
+   completely inert for as long as that took.
+
+   Nothing started here needs to wait anyway. The build writes width and height
+   onto every img and video, so the layout is final before a single byte of
+   media has arrived, and neither feature that measures does so until its
+   observers run. What they really depend on is the type settling, which the
+   load event never promised: fonts becoming ready refreshes the page, and so
+   does any later reflow.
+
+   The one wait worth having is the hero's, so the first page is not revealed
+   empty, and transitions.js already owns that. */
+runASAP(() => {
     setupSession();
     startPage();
 
