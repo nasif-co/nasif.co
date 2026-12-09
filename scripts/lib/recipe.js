@@ -41,10 +41,17 @@ export const VIDEO_LADDER = [
   },
 ];
 
+/* crf 28 and preset slow, measured on a 20s cut of the longest clip: together
+   26% smaller than crf 26 at the default preset, for 0.0018 of SSIM. The preset
+   buys about 5% of that on its own and costs only encode time, so it is free;
+   28 is as far as the crf goes before banding starts showing in dark gradients.
+
+   Changing any of this changes the video hash, so every video re-encodes and
+   re-uploads. serializeVideoRecipe keeps that away from the images. */
 export const VIDEO_RECIPE = {
   container: "mp4",
   videoCodec: "libx264",
-  ffmpegFlags: ["-movflags", "+faststart", "-crf", "26", "-pix_fmt", "yuv420p"],
+  ffmpegFlags: ["-movflags", "+faststart", "-preset", "slow", "-crf", "28", "-pix_fmt", "yuv420p"],
   // Audio is kept only when the source has an audio stream, so nothing here
   // decides it. These settings apply when it is kept.
   audioCodec: "aac",

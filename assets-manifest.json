@@ -644,14 +644,14 @@
   },
   "videos": {
     "arqdis-investigaciones.mov": {
-      "hash": "a2b0ccc6",
+      "hash": "4ec922cd",
       "width": 2634,
       "height": 1970,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "arqdis-investigaciones-1920.a2b0ccc6.mp4"
+          "key": "arqdis-investigaciones-1920.4ec922cd.mp4"
         }
       ],
       "poster": {
@@ -660,14 +660,14 @@
       }
     },
     "finav-build.mp4": {
-      "hash": "d6871bd6",
+      "hash": "a5140620",
       "width": 3840,
       "height": 2160,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "finav-build-1920.d6871bd6.mp4"
+          "key": "finav-build-1920.a5140620.mp4"
         }
       ],
       "poster": {
@@ -676,14 +676,14 @@
       }
     },
     "finav-data.mov": {
-      "hash": "b725ada2",
+      "hash": "fa5b433d",
       "width": 2872,
       "height": 1788,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "finav-data-1920.b725ada2.mp4"
+          "key": "finav-data-1920.fa5b433d.mp4"
         }
       ],
       "poster": {
@@ -692,14 +692,14 @@
       }
     },
     "finav-demo.mp4": {
-      "hash": "abbaae7e",
+      "hash": "5dddeb8c",
       "width": 1920,
       "height": 1080,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "finav-demo-1920.abbaae7e.mp4"
+          "key": "finav-demo-1920.5dddeb8c.mp4"
         }
       ],
       "poster": {
@@ -708,19 +708,19 @@
       }
     },
     "finav-loop-4k.mp4": {
-      "hash": "e710ae27",
+      "hash": "6aac6b87",
       "width": 3840,
       "height": 2160,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "finav-loop-4k-1920.e710ae27.mp4"
+          "key": "finav-loop-4k-1920.6aac6b87.mp4"
         },
         {
           "w": 3200,
           "media": "(min-resolution: 2dppx) and (min-width: 800px), (min-width: 1800px)",
-          "key": "finav-loop-4k-3200.e710ae27.mp4"
+          "key": "finav-loop-4k-3200.6aac6b87.mp4"
         }
       ],
       "poster": {
@@ -729,14 +729,14 @@
       }
     },
     "finav-plug-in.mp4": {
-      "hash": "7788b786",
+      "hash": "00702948",
       "width": 1920,
       "height": 1080,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "finav-plug-in-1920.7788b786.mp4"
+          "key": "finav-plug-in-1920.00702948.mp4"
         }
       ],
       "poster": {
@@ -745,14 +745,14 @@
       }
     },
     "mending-supercut.mp4": {
-      "hash": "8a7fedd2",
+      "hash": "3bf886be",
       "width": 1920,
       "height": 1080,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "mending-supercut-1920.8a7fedd2.mp4"
+          "key": "mending-supercut-1920.3bf886be.mp4"
         }
       ],
       "poster": {
@@ -761,14 +761,14 @@
       }
     },
     "pavillion-expose.mov": {
-      "hash": "ae90557a",
+      "hash": "f06f7aaa",
       "width": 1600,
       "height": 1600,
       "variants": [
         {
           "w": 1600,
           "media": null,
-          "key": "pavillion-expose-1600.ae90557a.mp4"
+          "key": "pavillion-expose-1600.f06f7aaa.mp4"
         }
       ],
       "poster": {
@@ -777,14 +777,14 @@
       }
     },
     "pavillion-mobile.mp4": {
-      "hash": "0cfcf32b",
+      "hash": "64d0a6cc",
       "width": 2848,
       "height": 1962,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "pavillion-mobile-1920.0cfcf32b.mp4"
+          "key": "pavillion-mobile-1920.64d0a6cc.mp4"
         }
       ],
       "poster": {
@@ -793,14 +793,14 @@
       }
     },
     "vane-build.mp4": {
-      "hash": "c85f6b94",
+      "hash": "e9f19f6e",
       "width": 3840,
       "height": 2160,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "vane-build-1920.c85f6b94.mp4"
+          "key": "vane-build-1920.e9f19f6e.mp4"
         }
       ],
       "poster": {
@@ -809,19 +809,19 @@
       }
     },
     "vane-detail.mp4": {
-      "hash": "b6993407",
+      "hash": "b1442eed",
       "width": 3840,
       "height": 2160,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "vane-detail-1920.b6993407.mp4"
+          "key": "vane-detail-1920.b1442eed.mp4"
         },
         {
           "w": 3200,
           "media": "(min-resolution: 2dppx) and (min-width: 800px), (min-width: 1800px)",
-          "key": "vane-detail-3200.b6993407.mp4"
+          "key": "vane-detail-3200.b1442eed.mp4"
         }
       ],
       "poster": {
@@ -830,14 +830,14 @@
       }
     },
     "vane-exploded.mp4": {
-      "hash": "0bd4a74a",
+      "hash": "cfd642c5",
       "width": 3338,
       "height": 1284,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "vane-exploded-1920.0bd4a74a.mp4"
+          "key": "vane-exploded-1920.cfd642c5.mp4"
         }
       ],
       "poster": {
@@ -846,19 +846,19 @@
       }
     },
     "vane-homing.mp4": {
-      "hash": "fd543e0b",
+      "hash": "74bb9d88",
       "width": 3840,
       "height": 2160,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "vane-homing-1920.fd543e0b.mp4"
+          "key": "vane-homing-1920.74bb9d88.mp4"
         },
         {
           "w": 3200,
           "media": "(min-resolution: 2dppx) and (min-width: 800px), (min-width: 1800px)",
-          "key": "vane-homing-3200.fd543e0b.mp4"
+          "key": "vane-homing-3200.74bb9d88.mp4"
         }
       ],
       "poster": {
@@ -867,14 +867,14 @@
       }
     },
     "vane-single.mp4": {
-      "hash": "c5971c59",
+      "hash": "7253bf2d",
       "width": 1920,
       "height": 1080,
       "variants": [
         {
           "w": 1920,
           "media": null,
-          "key": "vane-single-1920.c5971c59.mp4"
+          "key": "vane-single-1920.7253bf2d.mp4"
         }
       ],
       "poster": {

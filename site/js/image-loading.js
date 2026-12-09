@@ -207,11 +207,13 @@ class ImageLoading {
 }
 
 /* First page ----------------------------------------------------------------
-   On the way past, before the browser has painted and long before the load
-   event. Doing this from start() instead was too late: the load event waits
-   for every image the browser decided to fetch, and under throttling it
-   decides to fetch most of them, so they had already arrived and rendered in
-   bands by the time anything here ran.
+   Runs as the parser reaches the bottom of this file, which is the only moment
+   early enough. An image can be hidden only before it has been painted, and
+   the Page that owns this feature is not built until DOMContentLoaded — by
+   which time the first screenful has been on display for a while.
+
+   Barba's pages do not need it. Their container is parsed off-document and is
+   still hidden when start() runs, so nothing in it has been painted yet.
 -------------------------------------------------------------------------- */
 
 document.querySelectorAll('img, video[poster]').forEach(catchMedia);
