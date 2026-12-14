@@ -627,6 +627,10 @@ body {
     aspect-ratio: 16/9;
 }
 
+.aspect-21-9 {
+    aspect-ratio: 21/9;
+}
+
 @media (max-width: 1099px) {
     :root {
         --bullet-size: 1.6rem;
@@ -1104,6 +1108,7 @@ p + .project-subtitle {
     text-decoration: underline;
     text-decoration-thickness: 0.08em;
     text-underline-offset: 0.2em;
+    text-decoration-skip-ink: none;
 }
 
 .project-links li::before {
@@ -1176,11 +1181,19 @@ p + .project-subtitle {
 }
 
 .project-study video,
-.project-study img {
+.project-study img,
+.project-study iframe {
     width: 100%;
     height: auto;
     border-radius: var(--corner);
     object-fit: cover;
+}
+
+.project-study figure.browser-window video,
+.project-study figure.browser-window img {
+    border-radius: 1%;
+    border: 0.5px solid rgba(0,0,0,0.18);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
 .project-study p {

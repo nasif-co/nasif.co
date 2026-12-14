@@ -383,30 +383,156 @@
         }
       ]
     },
-    "pavillion-brand.webp": {
-      "hash": "69e3c96f",
-      "width": 4116,
-      "height": 3600,
+    "pavilion-banner-side.jpg": {
+      "hash": "71165a74",
+      "width": 2048,
+      "height": 1365,
       "variants": [
         {
           "w": 640,
-          "key": "pavillion-brand-640.69e3c96f.webp"
+          "key": "pavilion-banner-side-640.71165a74.webp"
         },
         {
           "w": 960,
-          "key": "pavillion-brand-960.69e3c96f.webp"
+          "key": "pavilion-banner-side-960.71165a74.webp"
         },
         {
           "w": 1440,
-          "key": "pavillion-brand-1440.69e3c96f.webp"
+          "key": "pavilion-banner-side-1440.71165a74.webp"
         },
         {
-          "w": 2160,
-          "key": "pavillion-brand-2160.69e3c96f.webp"
+          "w": 2048,
+          "key": "pavilion-banner-side-2048.71165a74.webp"
+        }
+      ]
+    },
+    "pavilion-banner.jpg": {
+      "hash": "40ea20d9",
+      "width": 1020,
+      "height": 1360,
+      "variants": [
+        {
+          "w": 640,
+          "key": "pavilion-banner-640.40ea20d9.webp"
         },
         {
-          "w": 3200,
-          "key": "pavillion-brand-3200.69e3c96f.webp"
+          "w": 1020,
+          "key": "pavilion-banner-1020.40ea20d9.webp"
+        }
+      ]
+    },
+    "pavilion-bridge-far.jpg": {
+      "hash": "0bdc2275",
+      "width": 1800,
+      "height": 1198,
+      "variants": [
+        {
+          "w": 640,
+          "key": "pavilion-bridge-far-640.0bdc2275.webp"
+        },
+        {
+          "w": 960,
+          "key": "pavilion-bridge-far-960.0bdc2275.webp"
+        },
+        {
+          "w": 1440,
+          "key": "pavilion-bridge-far-1440.0bdc2275.webp"
+        },
+        {
+          "w": 1800,
+          "key": "pavilion-bridge-far-1800.0bdc2275.webp"
+        }
+      ]
+    },
+    "pavilion-bridge.jpg": {
+      "hash": "2fad03d6",
+      "width": 2048,
+      "height": 1365,
+      "variants": [
+        {
+          "w": 640,
+          "key": "pavilion-bridge-640.2fad03d6.webp"
+        },
+        {
+          "w": 960,
+          "key": "pavilion-bridge-960.2fad03d6.webp"
+        },
+        {
+          "w": 1440,
+          "key": "pavilion-bridge-1440.2fad03d6.webp"
+        },
+        {
+          "w": 2048,
+          "key": "pavilion-bridge-2048.2fad03d6.webp"
+        }
+      ]
+    },
+    "pavilion-cocktail.jpg": {
+      "hash": "c282fda6",
+      "width": 1800,
+      "height": 1198,
+      "variants": [
+        {
+          "w": 640,
+          "key": "pavilion-cocktail-640.c282fda6.webp"
+        },
+        {
+          "w": 960,
+          "key": "pavilion-cocktail-960.c282fda6.webp"
+        },
+        {
+          "w": 1440,
+          "key": "pavilion-cocktail-1440.c282fda6.webp"
+        },
+        {
+          "w": 1800,
+          "key": "pavilion-cocktail-1800.c282fda6.webp"
+        }
+      ]
+    },
+    "pavilion-logo.png": {
+      "hash": "db3adb3e",
+      "width": 2046,
+      "height": 2046,
+      "variants": [
+        {
+          "w": 640,
+          "key": "pavilion-logo-640.db3adb3e.webp"
+        },
+        {
+          "w": 960,
+          "key": "pavilion-logo-960.db3adb3e.webp"
+        },
+        {
+          "w": 1440,
+          "key": "pavilion-logo-1440.db3adb3e.webp"
+        },
+        {
+          "w": 2046,
+          "key": "pavilion-logo-2046.db3adb3e.webp"
+        }
+      ]
+    },
+    "pavilion-team.jpg": {
+      "hash": "83e3d235",
+      "width": 1800,
+      "height": 1101,
+      "variants": [
+        {
+          "w": 640,
+          "key": "pavilion-team-640.83e3d235.webp"
+        },
+        {
+          "w": 960,
+          "key": "pavilion-team-960.83e3d235.webp"
+        },
+        {
+          "w": 1440,
+          "key": "pavilion-team-1440.83e3d235.webp"
+        },
+        {
+          "w": 1800,
+          "key": "pavilion-team-1800.83e3d235.webp"
         }
       ]
     },
@@ -760,19 +886,120 @@
         "frame": 269
       }
     },
-    "pavillion-expose.mov": {
-      "hash": "f06f7aaa",
-      "width": 1600,
-      "height": 1600,
+    "pavilion-developsample.mp4": {
+      "hash": "8b295f2e",
+      "width": 1920,
+      "height": 1080,
       "variants": [
         {
-          "w": 1600,
+          "w": 1920,
           "media": null,
-          "key": "pavillion-expose-1600.f06f7aaa.mp4"
+          "key": "pavilion-developsample-1920.8b295f2e.mp4"
         }
       ],
       "poster": {
-        "key": "pavillion-expose-poster.770614a6.webp",
+        "key": "pavilion-developsample-poster.a86e310c.webp",
+        "frame": 0
+      }
+    },
+    "pavilion-heading.mp4": {
+      "hash": "5bc70013",
+      "width": 3840,
+      "height": 2160,
+      "variants": [
+        {
+          "w": 1920,
+          "media": null,
+          "key": "pavilion-heading-1920.5bc70013.mp4"
+        },
+        {
+          "w": 3200,
+          "media": "(min-resolution: 2dppx) and (min-width: 800px), (min-width: 1800px)",
+          "key": "pavilion-heading-3200.5bc70013.mp4"
+        }
+      ],
+      "poster": {
+        "key": "pavilion-heading-poster.f33fc018.webp",
+        "frame": 0
+      }
+    },
+    "pavilion-highlighter.mp4": {
+      "hash": "4e92bbf6",
+      "width": 2822,
+      "height": 1894,
+      "variants": [
+        {
+          "w": 1920,
+          "media": null,
+          "key": "pavilion-highlighter-1920.4e92bbf6.mp4"
+        }
+      ],
+      "poster": {
+        "key": "pavilion-highlighter-poster.8f24c753.webp",
+        "frame": 0
+      }
+    },
+    "pavilion-keynotereveal.mp4": {
+      "hash": "f6d3aacd",
+      "width": 2822,
+      "height": 1958,
+      "variants": [
+        {
+          "w": 1920,
+          "media": null,
+          "key": "pavilion-keynotereveal-1920.f6d3aacd.mp4"
+        }
+      ],
+      "poster": {
+        "key": "pavilion-keynotereveal-poster.26588df1.webp",
+        "frame": 0
+      }
+    },
+    "pavilion-popups.mp4": {
+      "hash": "da145465",
+      "width": 2264,
+      "height": 1698,
+      "variants": [
+        {
+          "w": 1920,
+          "media": null,
+          "key": "pavilion-popups-1920.da145465.mp4"
+        }
+      ],
+      "poster": {
+        "key": "pavilion-popups-poster.155861e9.webp",
+        "frame": 0
+      }
+    },
+    "pavilion-site-visits.mp4": {
+      "hash": "000416ce",
+      "width": 2822,
+      "height": 1958,
+      "variants": [
+        {
+          "w": 1920,
+          "media": null,
+          "key": "pavilion-site-visits-1920.000416ce.mp4"
+        }
+      ],
+      "poster": {
+        "key": "pavilion-site-visits-poster.5c7cc40e.webp",
+        "frame": 0
+      }
+    },
+    "pavilion-translate.mp4": {
+      "hash": "2075ed4f",
+      "width": 2822,
+      "height": 1958,
+      "variants": [
+        {
+          "w": 1920,
+          "media": null,
+          "key": "pavilion-translate-1920.2075ed4f.mp4"
+        }
+      ],
+      "poster": {
+        "key": "pavilion-translate-poster.444242a3.webp",
         "frame": 0
       }
     },
@@ -817,11 +1044,6 @@
           "w": 1920,
           "media": null,
           "key": "vane-detail-1920.b1442eed.mp4"
-        },
-        {
-          "w": 3200,
-          "media": "(min-resolution: 2dppx) and (min-width: 800px), (min-width: 1800px)",
-          "key": "vane-detail-3200.b1442eed.mp4"
         }
       ],
       "poster": {

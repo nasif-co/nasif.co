@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Develop</title>
+    <style>
+        img {
+        max-width: 100%;
+        height: auto;
+        }
+
+        body {
+        height: 100vh;
+        padding: 0px;
+        margin: 0px;
+        --del: 0s;
+        text-align: center;
+        overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+        }
+
+        figure {
+        margin-top: 0;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 1.2vw;
+        width: 70%;
+        padding: 3vw;
+        background: white;
+        box-shadow: 0px -0px 5px rgba(0, 0, 0, 0.05), 3px 3px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (min-width: 500px) {
+            figure {
+                margin-top: 4vw;
+            }
+        }
+
+        img {
+        vertical-align: middle;
+        opacity: 0;
+        filter: brightness(15.5) saturate(0.0) blur(8px);
+        opacity: 0;
+        filter: brightness(15.5) contrast(95%) saturate(0.0) blur(8px);
+        clip-path: padding-box;
+        }
+
+        figure {
+        filter: saturate(0.0);
+        }
+
+        figure {
+        animation-delay: var(--del);
+        animation-name: processcolor;
+        animation-duration: 10s;
+        animation-iteration-count: 1;
+        animation-timing-function: cubic-bezier(.02,.03,.3,1);
+        animation-fill-mode: both;
+        animation-play-state: paused;
+        }
+
+        figure img {
+        animation-delay: var(--del);
+        animation-name: develop;
+        animation-duration: 10s;
+        animation-iteration-count: 1;
+        animation-timing-function: cubic-bezier(.02,.03,.3,1);
+        animation-fill-mode: both;
+        animation-play-state: paused;
+        }
+
+        @keyframes processcolor {
+        0% {
+            filter: saturate(0);
+        }
+        
+        0% {
+            filter: saturate(0);
+        }
+        
+        50% {
+            filter: saturate(1);
+        }
+        
+        100% {
+            filter: saturate(1);
+        }
+        }
+
+        @keyframes develop {
+        0% {
+            opacity: 0;
+            filter: brightness(15.5) contrast(90%) saturate(0.0) blur(8px);
+        }
+        
+        30% {
+            opacity: 1;
+        }
+        
+        50% {
+            opacity: 1;
+            filter: brightness(1.3) contrast(95%) saturate(1.0) blur(1px);
+        }
+        
+        100% {
+            opacity: 1;
+            filter: brightness(1.3) contrast(95%) saturate(1.0) blur(1px);
+        }
+        
+        }
+
+        @keyframes develop_01 {
+        0% {
+            opacity: 0;
+            filter: brightness(15.5) saturate(0.0) blur(8px);
+        }
+        
+        30% {
+            opacity: 1;
+        }
+        
+        50% {
+            opacity: 1;
+            filter: brightness(1.5) saturate(0.0) blur(0.5px);
+        }
+        
+        100% {
+            opacity: 1;
+            filter: brightness(1.5) saturate(0.0) blur(0.55px);
+        }
+        
+        }
+    </style>
+</head>
+<body style="--del: -5s;">
+    <figure id="photo">
+        <img width="1055" height="703" src="https://pabellon-2023.uniandes.edu.co/wp-content/uploads/2023/11/DSC3979-1024x683.jpg" alt="">
+    </figure>
+    <input type="range" name="frame" id="" min="0" max="5" step="0.01" value="0">
+    <script>
+    let slider = document.querySelector("input");
+    slider.value = 0.5;
+    document.body.style.setProperty('--del', '-' + slider.value + 's');
+
+    slider.addEventListener('input', function(){
+        document.body.style.setProperty('--del', '-' + slider.value + 's');
+    });
+    
+    
+    function map(n, start1, stop1, start2, stop2, withinBounds) {
+        const newval = (n - start1) / (stop1 - start1) * (stop2 - start2) + start2;
+        if (!withinBounds) {
+            return newval;
+        }
+        if (start2 < stop2) {
+            return constrain(newval, start2, stop2);
+        } else {
+            return constrain(newval, stop2, start2);
+        }
+    }
+    
+    function constrain(n, low, high) {
+        return Math.max(Math.min(n, high), low);
+    }
+    </script>
+</body>
+</html>

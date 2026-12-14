@@ -10,6 +10,11 @@
    Plays videos while they are on screen and pauses them once they leave, so
    nothing is decoding out of sight.
 
+   Autoplay arrives too late to be caught by the observer alone: a video below
+   the fold has no data when the observer first looks, so there is nothing yet
+   to pause, and the observer says nothing more while it stays away. The play
+   event is what catches it.
+
    It also does the work the autoplay attribute cannot. Barba parses a new page
    with DOMParser, whose document has no browsing context, so a media element
    in it never begins loading and its autoplay is passed over. Calling play()
@@ -39,6 +44,10 @@ class VideoVisibility {
     constructor() {
         this.videos = [];
         this.observer = null;
+
+        /* Off screen, as the observer last said. Autoplay can start a video
+           well after that, and the observer stays quiet while it is away. */
+        this.offScreen = new Set();
 
         // Paused by hand. Not to be started again until played by hand.
         this.pausedByViewer = new Set();
@@ -90,16 +99,20 @@ class VideoVisibility {
         });
 
         this.videos = [];
+        this.offScreen.clear();
         this.pausedByViewer.clear();
         this.pausedWhileAway.clear();
         this.pausing.clear();
     }
 
+    // Recorded before acting, so a play() below sees the new answer.
     handleEntries(entries) {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
+                this.offScreen.delete(entry.target);
                 this.resume(entry.target);
             } else {
+                this.offScreen.add(entry.target);
                 this.suspend(entry.target);
             }
         });
@@ -132,11 +145,18 @@ class VideoVisibility {
     // However it started, it is no longer being held back.
     handlePlay(event) {
         this.pausedByViewer.delete(event.target);
+
+        /* It was already away when the observer looked, with no data yet, so
+           suspend() found nothing to pause. This is the next chance to. */
+        if (this.offScreen.has(event.target)) this.suspend(event.target);
     }
 
     handlePause(event) {
         // Ours, from the video going off screen.
         if (this.pausing.delete(event.target)) return;
+
+        // Reaching the end pauses too, and that is nobody's decision.
+        if (event.target.ended) return;
 
         /* Nothing else here pauses a video, so this came from outside: the
            viewer, through whatever control they were given. */
