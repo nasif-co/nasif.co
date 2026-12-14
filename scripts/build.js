@@ -24,6 +24,9 @@ const PASSTHROUGH = ["css", "js", "static"];
 const ASSET_PREFIX = "/assets/";
 const FALLBACK_WIDTH = 1440;
 
+// How much of the line before a stray /assets/ to quote back in the error.
+const LEFTOVER_CONTEXT = 80;
+
 // Matches VIDEO_RECIPE.container. Not imported: build.js stays dependency-light.
 const VIDEO_MIME = "video/mp4";
 
@@ -219,13 +222,25 @@ function transformHtml(html, file, manifest, env, referenced) {
     return `<link ${serializeAttrs(attrs)}>`;
   });
 
-  // Anything still pointing at /assets/ was in none of the expanded places and
-  // would 404 in production, since sources are never uploaded.
-  const leftover = html.match(new RegExp(`[^"']*${ASSET_PREFIX}[^"'\\s>]+`));
+  /* Anything still pointing at /assets/ was in none of the expanded places and
+     would 404 in production, since sources are never uploaded.
+
+     Anchored at the prefix. Reaching backwards for context with a leading
+     [^"']* instead costs one pass per character of the run it lands in, and a
+     page with a base64 font inlined into its CSS is one very long unquoted
+     run: 736KB of them took three minutes. The context is taken from the
+     match position afterwards, which is free. */
+  const leftover = html.match(new RegExp(`${ASSET_PREFIX}[^"'\\s>]+`));
   if (leftover) {
+    const before = html.slice(Math.max(0, leftover.index - LEFTOVER_CONTEXT), leftover.index);
+
+    // From the nearest quote, so the context is the value and not the markup.
+    const quote = Math.max(before.lastIndexOf('"'), before.lastIndexOf("'"));
+    const context = before.slice(quote + 1) + leftover[0];
+
     fail(
       `${file} still references ${ASSET_PREFIX} somewhere it cannot be expanded:\n  ` +
-        `  ${leftover[0].trim()}\n  ` +
+        `  ${context.trim()}\n  ` +
         `Expanded: <img src>, <video src>, and <source src> inside a <video>.\n  ` +
         `Sources are never uploaded, so this would 404 in production.`
     );
