@@ -801,6 +801,38 @@
         "frame": 0
       }
     },
+    "finav-closedloop.mp4": {
+      "hash": "68f0d136",
+      "width": 1080,
+      "height": 1080,
+      "variants": [
+        {
+          "w": 1080,
+          "media": null,
+          "key": "finav-closedloop-1080.68f0d136.mp4"
+        }
+      ],
+      "poster": {
+        "key": "finav-closedloop-poster.8727f527.webp",
+        "frame": 0
+      }
+    },
+    "finav-cnc.mp4": {
+      "hash": "324b9622",
+      "width": 1920,
+      "height": 1080,
+      "variants": [
+        {
+          "w": 1920,
+          "media": null,
+          "key": "finav-cnc-1920.324b9622.mp4"
+        }
+      ],
+      "poster": {
+        "key": "finav-cnc-poster.1b252f71.webp",
+        "frame": 0
+      }
+    },
     "finav-data.mov": {
       "hash": "fa5b433d",
       "width": 2872,
